@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КРУТИ — вело-шоп: велосипеды, самокаты, ремонт</title>
+<style>
+/* ============ КРУТИ: тёмный молодёжный лендинг, акцент — зелёный ============ */
+:root{
+  --bg:#0a0f0b; --panel:#121a14; --line:#233628;
+  --accent:#46ff7e; --lime:#c8ff4d;         /* два оттенка зелёного для энергии */
+  --text:#eaf6ee; --muted:#93a89a;
+  --display:'Impact','Arial Black','Franklin Gothic Bold',sans-serif; /* «спортивный» шрифт заголовков */
+  --body:'Segoe UI',system-ui,Roboto,Arial,sans-serif;                /* читаемый текст */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 550px at 85% -10%,rgba(70,255,126,.09),transparent 60%),var(--bg);
+     color:var(--text);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+.wrap{width:min(1120px,92%);margin:0 auto}
+section{padding:72px 0;scroll-margin-top:84px}
+h2{font-family:var(--display);font-size:clamp(30px,4.5vw,46px);letter-spacing:1.5px;text-transform:uppercase}
+h2 em{color:var(--accent);font-style:normal}
+.sub{color:var(--muted);margin:8px 0 34px;max-width:580px}
+
+/* Кнопки: яркий зелёный + «прыжок» при наведении */
+.btn{display:inline-block;background:var(--accent);color:#05130a;font-weight:800;text-decoration:none;
+     padding:16px 34px;border-radius:14px;text-transform:uppercase;letter-spacing:.5px;transition:.25s}
+.btn:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 34px rgba(70,255,126,.35);background:var(--lime)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:#05130a}
+
+/* Шапка: липкая, логотип-текст + меню из 3 пунктов */
+header{position:sticky;top:0;z-index:10;background:rgba(10,15,11,.92);border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:var(--display);font-size:30px;letter-spacing:3px;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px;font-weight:600;transition:.2s}
+nav a:hover{color:var(--accent)}
+
+/* Главный экран: асимметричная сетка «текст слева — картинка справа» */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:66px 0 80px}
+.tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;
+     padding:6px 16px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-family:var(--display);font-size:clamp(46px,7vw,84px);line-height:.95;text-transform:uppercase;margin:18px 0 8px}
+h1 em{color:var(--accent);font-style:normal}
+.slogan{color:var(--lime);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:clamp(16px,2vw,22px)}
+.lead{color:var(--muted);margin-top:16px;max-width:460px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--display);font-size:28px;color:var(--accent);letter-spacing:1px}
+.stat span{color:var(--muted);font-size:13px}
+.hero-img{position:relative}
+.hero-img img{width:100%;display:block;border-radius:26px;border:1px solid var(--line);transition:.35s}
+.hero-img:hover img{transform:scale(1.02) rotate(.5deg)}
+/* «Стикеры» поверх фото — дерзкий молодёжный приём */
+.sticker{position:absolute;top:18px;left:-12px;background:var(--accent);color:#05130a;font-weight:800;
+         padding:10px 16px;border-radius:12px;transform:rotate(-7deg);animation:float 3s ease-in-out infinite}
+.sticker.alt{top:auto;left:auto;bottom:22px;right:-10px;background:var(--lime);transform:rotate(5deg);animation-delay:1.4s}
+@keyframes float{50%{translate:0 -7px}}
+
+/* Бегущая строка (чистый CSS, без скриптов) */
+.ticker{background:var(--accent);color:#05130a;transform:rotate(-1.2deg) scale(1.03);overflow:hidden;
+        padding:12px 0;font-family:var(--display);letter-spacing:2px;text-transform:uppercase}
+.track{display:flex;width:max-content;animation:ride 18s linear infinite}
+.track span{white-space:nowrap;padding-right:10px;font-size:19px}
+@keyframes ride{to{transform:translateX(-50%)}}
+
+/* Карточки: скругления, рамка, подъём при наведении */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.25s}
+.card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ico{font-size:40px}
+.card h3{margin:14px 0 8px;font-size:20px}
+.card p{color:var(--muted);font-size:15px}
+
+/* Тарифы */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px;
+      display:flex;flex-direction:column;position:relative;transition:.25s}
+.plan:hover{transform:translateY(-7px);border-color:var(--accent)}
+.plan .price{font-family:var(--display);font-size:38px;color:var(--accent);margin:10px 0 6px;letter-spacing:1px}
+.plan ul{list-style:none;margin:14px 0 26px;flex:1;color:var(--muted)}
+.plan li{padding:7px 0}
+.plan li::before{content:"✓ ";color:var(--accent);font-weight:800}
+.plan.hit{border:2px solid var(--accent)}
+.flag{position:absolute;top:-14px;right:20px;background:var(--accent);color:#05130a;
+      padding:4px 14px;border-radius:999px;font-weight:800;font-size:12px;text-transform:uppercase}
+.plan .btn{text-align:center}
+
+/* Маршруты: сложность — точки */
+.r-tag{color:var(--lime);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.meta{margin-top:16px;color:var(--muted);font-size:14px;display:flex;align-items:center;gap:6px}
+.dots b,.dots i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:4px}
+.dots b{background:var(--accent)} .dots i{background:#2c4433}
+
+/* Отзывы: «чаты» с аватарами-инициалами */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.review{background:var(--panel);border-left:4px solid var(--accent);border-radius:20px;padding:28px}
+.stars{color:var(--lime);letter-spacing:3px;font-size:14px}
+.who{display:flex;align-items:center;gap:12px;margin-top:18px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#05130a;
+        display:grid;place-items:center;font-weight:800;font-size:18px}
+.who span{color:var(--muted);font-size:14px}
+
+/* Подвал */
+footer{background:#070b08;border-top:1px solid var(--line);padding:52px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+.foot-grid h4{color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;font-size:14px;margin-bottom:12px}
+.foot-grid p{color:var(--muted);margin:5px 0}
+.social a{display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border:1px solid var(--line);
+          border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;transition:.2s}
+.social a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.copy{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);
+      text-align:center;color:var(--muted);font-size:13px}
+
+/* Мобильная версия */
+@media(max-width:880px){
+  .hero,.cards,.plans,.reviews,.foot-grid{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  nav a{margin-left:14px;font-size:14px}
+  .track span{font-size:15px}
+}
+/* Уважаем пользователей с пониженной анимацией */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">КРУТИ<span>.</span></a>
+    <nav>
+      <a href="#prices">Каталог и цены</a>
+      <a href="#routes">Маршруты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+<section class="hero wrap">
+  <div>
+    <span class="tag">велосипеды · самокаты · ремонт</span>
+    <h1>Крути жизнь <em>на полную</em></h1>
+    <p class="slogan">// настроение — на скорости</p>
+    <p class="lead">Подберём байк или самокат под характер, прокачаем и починим любой.
+       Заходи пешком — уедешь на колёсах.</p>
+    <div class="cta-row">
+      <a class="btn" href="#">Оставить заявку</a><!-- заглушка: никуда не ведёт -->
+      <a class="btn ghost" href="#prices">Смотреть тарифы</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>120+</b><span>моделей в наличии</span></div>
+      <div class="stat"><b>24 часа</b><span>средний ремонт</span></div>
+      <div class="stat"><b>4.9★</b><span>оценка райдеров</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <!-- Картинка: положите файл hero.jpg рядом с index.html -->
+    <img src="index.png" alt="Райдер на горном велосипеде в городском парке">
+    <span class="sticker">тест-драйв в парке!</span>
+    <span class="sticker alt">trade-in −15%</span>
+  </div>
+</section>
+
+<!-- ===== БЕГУЩАЯ СТРОКА ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Настроение — на скорости ✚ велосипеды ✚ самокаты ✚ ремонт за 24 часа ✚ первое ТО в подарок ✚ </span>
+    <span>Настроение — на скорости ✚ велосипеды ✚ самокаты ✚ ремонт за 24 часа ✚ первое ТО в подарок ✚ </span>
+  </div>
+</div>
+
+<!-- ===== ПОЧЕМУ МЫ ===== -->
+<section id="why">
+  <div class="wrap">
+    <h2>Почему <em>мы</em></h2>
+    <p class="sub">Три причины, по которым райдеры города выбирают «КРУТИ».</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ico">🏞️</div>
+        <h3>Тест-драйв в парке</h3>
+        <p>Не тыкай в витрину — прокатись. Выдаём байк и шлем, едем в парк напротив, потом решаешь.</p>
+      </article>
+      <article class="card">
+        <div class="ico">🛠️</div>
+        <h3>Первое ТО бесплатно</h3>
+        <p>Через месяц после покупки сами подтянем, смажем и настроим. Бесплатно и без записи.</p>
+      </article>
+      <article class="card">
+        <div class="ico">♻️</div>
+        <h3>Trade-in старого велика</h3>
+        <p>Приноси старый велосипед или самокат — оценим честно и дадим скидку до 15% на новый.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЦЕНЫ ===== -->
+<section id="prices">
+  <div class="wrap">
+    <h2>Цены и <em>пакеты</em></h2>
+    <p class="sub">Честные цены. Никаких «уточняйте у менеджера».</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Старт</h3>
+        <div class="price">от 18 900 ₽</div>
+        <ul>
+          <li>Городской велосипед или самокат</li>
+          <li>Звонок и фонарь в подарок</li>
+          <li>Тест-драйв в парке</li>
+        </ul>
+        <a class="btn ghost" href="#">Выбрать</a>
+      </article>
+      <article class="plan hit">
+        <span class="flag">Хит сезона</span>
+        <h3>Драйв</h3>
+        <div class="price">от 34 900 ₽</div>
+        <ul>
+          <li>Горный велосипед или электросамокат</li>
+          <li>Первое ТО бесплатно</li>
+          <li>Шлем и защита −50%</li>
+        </ul>
+        <a class="btn" href="#">Выбрать</a>
+      </article>
+      <article class="plan">
+        <h3>Про</h3>
+        <div class="price">от 59 900 ₽</div>
+        <ul>
+          <li>Топовые модели и кастом-сборка</li>
+          <li>Год обслуживания в подарок</li>
+          <li>Trade-in с бонусом +10%</li>
+        </ul>
+        <a class="btn ghost" href="#">Выбрать</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ТОП-3 МАРШРУТА ДЛЯ КАТАНИЯ ===== -->
+<section id="routes">
+  <div class="wrap">
+    <h2>Топ-3 маршрута <em>города</em></h2>
+    <p class="sub">Куда крутить в первые выходные — проверено нашей командой.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="r-tag">№1 · семейный</span>
+        <h3>Набережная → Пирс</h3>
+        <p>Ровная линия вдоль воды: мороженое на старте, закат на финише. Идеально с семьёй.</p>
+        <div class="meta">7,5 км · ~40 мин · <span class="dots"><b></b><i></i><i></i></span></div>
+      </article>
+      <article class="card">
+        <span class="r-tag">№2 · для подростков</span>
+        <h3>Кольцо парка «Зелёный лог»</h3>
+        <p>Петля с памп-треком и мини-рампами. Рядом скейт-спот — вся тусовка тут.</p>
+        <div class="meta">4 км · ~25 мин · <span class="dots"><b></b><b></b><i></i></span></div>
+      </article>
+      <article class="card">
+        <span class="r-tag">№3 · для смелых</span>
+        <h3>Тропа «Сопка Ветровая»</h3>
+        <p>Подъёмы, спуски и вид на весь город. Едешь сюда — берите воду и друзей.</p>
+        <div class="meta">12 км · ~1,5 ч · <span class="dots"><b></b><b></b><b></b></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section id="reviews">
+  <div class="wrap">
+    <h2>Что говорят <em>райдеры</em></h2>
+    <p class="sub">Настоящие эмоции (ну почти) наших покупателей.</p>
+    <div class="reviews">
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Выпросил самокат на день рождения — затестили прямо в парке с продавцом.
+           Теперь каждый вечер я на улице, а не в телефоне!»</p>
+        <div class="who"><div class="avatar">Т</div><div><b>Тимур, 13 лет</b><br><span>райдер со стажем 2 месяца</span></div></div>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Сдали старый велик сына в трейд-ин — новый забрали в тот же час.
+           Через месяц сами позвонили и записали на бесплатное ТО. Сервис огонь.»</p>
+        <div class="who"><div class="avatar">М</div><div><b>Марина, 38 лет</b><br><span>мама двух райдеров</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#">КРУТИ<span>.</span></a>
+        <p>Вело-шоп для тех, кто не любит стоять на месте.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p>г. Велогорск, ул. Педальная, 7</p>
+        <p>+7 (900) 123-45-67</p>
+        <p>hello@kruti-bike.ru</p>
+        <p>Ежедневно 10:00–21:00</p>
+      </div>
+      <div>
+        <h4>Мы в соцсетях</h4>
+        <div class="social">
+          <a href="#">VK</a><a href="#">Telegram</a><a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2026 Вело-шоп «КРУТИ». Настроение — на скорости.</p>
+  </div>
+</footer>
+</body>
+</html>
